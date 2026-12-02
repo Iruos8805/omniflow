@@ -1,0 +1,35 @@
+
+services:
+  postgres: 
+    image: postgres:16-alpine
+    container_name: omniflow-db
+    environment:
+      POSTGRES_USER: omni
+      POSTGRES_PASSWORD: omnipassword
+      POSTGRES_DB: omniflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: omniflow-redis
+    ports:
+      - "6380:6379"
+
+  localstack:
+      image: localstack/localstack:3.8.1
+      container_name: omniflow-s3
+      ports:
+        - "4566:4566"
+      environment:
+        - SERVICES=s3
+        - DOCKER_HOST=unix:///var/run/docker.sock
+      volumes:
+        - localstackdata:/var/lib/localstack
+        - "/var/run/docker.sock:/var/run/docker.sock"
+
+volumes:
+  pgdata:
+  localstackdata:
